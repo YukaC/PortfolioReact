@@ -130,6 +130,10 @@ The work list comes from `src/data/pinned-projects.json`, validated by
 workflow (`.github/workflows/projects-sync.yml`) refreshes the file every 6 hours
 and commits it only when it changed.
 
+Order: the projects in `SITE_ONLY_PROJECTS` (`src/data/projects.js`) come first.
+Their repositories are private, so they link only to their live site. The GitHub
+profile pins fill the remaining slots, in the profile's order, up to six in total.
+
 ## 📁 Project structure
 
 ```

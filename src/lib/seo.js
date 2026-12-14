@@ -580,7 +580,6 @@ export function softwareNode(project, locale) {
     name: project.title,
     description: project.description,
     url: projectUrl(key, project),
-    codeRepository: project.repoLink,
     programmingLanguage: (project.tags ?? []).map((tag) => ({
       "@type": "ComputerLanguage",
       name: tag,
@@ -589,6 +588,8 @@ export function softwareNode(project, locale) {
     author: { "@id": PERSON_ID },
   };
 
+  // A site-only project (private repository) has no `codeRepository`.
+  if (project.repoLink) node.codeRepository = project.repoLink;
   if (project.siteUrl) node.sameAs = project.siteUrl;
   if (project.imgSrc) node.image = `${SITE_URL}${project.imgSrc}`;
 

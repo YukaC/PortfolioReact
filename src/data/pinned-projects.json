@@ -1,7 +1,43 @@
 {
-  "$comment": "Generated file — do not edit by hand. Every entry is a pinned repository from the profile, with copy and screenshots from PROJECT_OVERRIDES in src/data/projects.js; the file was first seeded from that same set. The projects-sync CI job runs scripts/sync-projects.mjs every 6 h, and the documented manual refresh is `node scripts/sync-projects.mjs --public` (README); every network refresh, scheduled or local, must pass validate() before it can touch this file.",
-  "generatedAt": "2026-12-14T03:22:00.179Z",
+  "$comment": "Generated file — do not edit by hand. Every entry is either a site-only project from SITE_ONLY_PROJECTS or a pinned repository from the profile, with copy and screenshots from PROJECT_OVERRIDES in src/data/projects.js; the file was first seeded from that same set. The projects-sync CI job runs scripts/sync-projects.mjs every 6 h, and the documented manual refresh is `node scripts/sync-projects.mjs --public` (README); every network refresh, scheduled or local, must pass validate() before it can touch this file.",
+  "generatedAt": "2026-12-14T15:32:57.543Z",
   "projects": [
+    {
+      "name": "InmensiaViajes",
+      "title": "Inmensia Viajes",
+      "description": "Group-travel site: departures catalog, an admin panel to manage them, and an online deposit through Mercado Pago.",
+      "problem": "A group-travel agency needed to show its departures and take the deposit online.",
+      "outcome": "Next.js 16 and Tailwind on Supabase, with an admin panel and Mercado Pago checkout.",
+      "imgSrc": null,
+      "alt": "Inmensia Viajes home page",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Tailwind"
+      ],
+      "repoLink": null,
+      "siteUrl": "https://inmensiaviajes.vercel.app/",
+      "isFeatured": true
+    },
+    {
+      "name": "Triada3D",
+      "title": "Tríada 3D",
+      "description": "My first commission in production: the online store of a 3D printing business, running entirely on Cloudflare.",
+      "problem": "A 3D printing business on WordPress needed a store it could run at no hosting cost.",
+      "outcome": "React 19 SSR on a Cloudflare Worker with D1, Mercado Pago checkout and its own admin panel.",
+      "imgSrc": "/triada3d.webp",
+      "alt": "Tríada 3D brand card",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Cloudflare Workers",
+        "Mercado Pago"
+      ],
+      "repoLink": null,
+      "siteUrl": "https://somostriada.com/",
+      "isFeatured": true
+    },
     {
       "name": "MuniDgoSaaS",
       "title": "Turnos App",
@@ -21,23 +57,6 @@
       "isFeatured": true
     },
     {
-      "name": "OpenBalance",
-      "title": "OpenBalance",
-      "description": "It came out of a need of my own: a budget that runs by the month, with an optional weekly mode for anyone paid by the week.",
-      "problem": "Most budgeting apps hide the month behind a week-based model.",
-      "outcome": "Local-first Next.js with Zustand persistence and no backend.",
-      "imgSrc": "/openbalance.webp",
-      "alt": "OpenBalance monthly summary screenshot",
-      "tags": [
-        "React",
-        "Next.js",
-        "TypeScript"
-      ],
-      "repoLink": "https://github.com/YukaC/OpenBalance",
-      "siteUrl": "https://openbalance.vercel.app/",
-      "isFeatured": true
-    },
-    {
       "name": "MyrkStudio",
       "title": "Myrk Studio",
       "description": "Site for a studio that makes Minecraft series, with 3D scenes in Three.js.",
@@ -53,23 +72,6 @@
       ],
       "repoLink": "https://github.com/YukaC/MyrkStudio",
       "siteUrl": "https://myrkstudio.vercel.app/",
-      "isFeatured": true
-    },
-    {
-      "name": "PelisEnCasa",
-      "title": "Pelis en Casa",
-      "description": "My 2022 final project (jQuery and Flask), migrated to React with animations in Motion.",
-      "problem": "A 2022 academic build (HTML, jQuery, Flask) nobody could show.",
-      "outcome": "Rebuilt as a static React app with embedded data and spring motion.",
-      "imgSrc": "/peliscasa.webp",
-      "alt": "Pelis en Casa movie catalog screenshot",
-      "tags": [
-        "React",
-        "Vite",
-        "Motion"
-      ],
-      "repoLink": "https://github.com/YukaC/PelisEnCasa",
-      "siteUrl": "https://peliscasa.vercel.app/",
       "isFeatured": true
     },
     {
