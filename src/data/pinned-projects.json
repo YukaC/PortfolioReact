@@ -1,6 +1,6 @@
 {
   "$comment": "Generated file — do not edit by hand. Every entry is either a site-only project from SITE_ONLY_PROJECTS or a pinned repository from the profile, with copy and screenshots from PROJECT_OVERRIDES in src/data/projects.js; the file was first seeded from that same set. The projects-sync CI job runs scripts/sync-projects.mjs every 6 h, and the documented manual refresh is `node scripts/sync-projects.mjs --public` (README); every network refresh, scheduled or local, must pass validate() before it can touch this file.",
-  "generatedAt": "2026-12-14T15:32:57.543Z",
+  "generatedAt": "2026-12-14T15:53:14.747Z",
   "projects": [
     {
       "name": "InmensiaViajes",
@@ -8,8 +8,8 @@
       "description": "Group-travel site: departures catalog, an admin panel to manage them, and an online deposit through Mercado Pago.",
       "problem": "A group-travel agency needed to show its departures and take the deposit online.",
       "outcome": "Next.js 16 and Tailwind on Supabase, with an admin panel and Mercado Pago checkout.",
-      "imgSrc": null,
-      "alt": "Inmensia Viajes home page",
+      "imgSrc": "/inmensia.webp",
+      "alt": "Inmensia Viajes home page screenshot",
       "tags": [
         "Next.js",
         "TypeScript",
@@ -27,7 +27,7 @@
       "problem": "A 3D printing business on WordPress needed a store it could run at no hosting cost.",
       "outcome": "React 19 SSR on a Cloudflare Worker with D1, Mercado Pago checkout and its own admin panel.",
       "imgSrc": "/triada3d.webp",
-      "alt": "Tríada 3D brand card",
+      "alt": "Tríada 3D store home page screenshot",
       "tags": [
         "React",
         "TypeScript",

@@ -52,7 +52,8 @@ export const PROJECT_OVERRIDES = {
     problem: "A group-travel agency needed to show its departures and take the deposit online.",
     outcome:
       "Next.js 16 and Tailwind on Supabase, with an admin panel and Mercado Pago checkout.",
-    alt: "Inmensia Viajes home page",
+    imgSrc: "/inmensia.webp",
+    alt: "Inmensia Viajes home page screenshot",
     siteUrl: "https://inmensiaviajes.vercel.app/",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
     isFeatured: true,
@@ -83,7 +84,7 @@ export const PROJECT_OVERRIDES = {
     outcome:
       "React 19 SSR on a Cloudflare Worker with D1, Mercado Pago checkout and its own admin panel.",
     imgSrc: "/triada3d.webp",
-    alt: "Tríada 3D brand card",
+    alt: "Tríada 3D store home page screenshot",
     siteUrl: "https://somostriada.com/",
     tags: ["React", "TypeScript", "Cloudflare Workers", "Mercado Pago"],
     isFeatured: true,
