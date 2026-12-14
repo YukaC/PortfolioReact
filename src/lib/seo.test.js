@@ -576,7 +576,7 @@ test("each project node carries the stack, the repository and a category", () =>
   for (const { item } of listed.itemListElement) {
     const source = projects.find((project) => project.title === item.name);
     assert.ok(source, `${item.name} is not in the snapshot`);
-    assert.equal(item.codeRepository, source.repoLink);
+    assert.equal(item.codeRepository, source.repoLink ?? undefined);
     assert.deepEqual(
       item.programmingLanguage,
       source.tags.map((tag) => ({ "@type": "ComputerLanguage", name: tag })),

@@ -87,7 +87,7 @@ const ProjectCover = ({ project, index, sizes }) => {
 const WorkRow = ({ project, index, labels, href }) => {
   // `project.siteUrl` is already resolved upstream (override → GitHub "Website"
   // → repo); re-running the resolver keeps the fallback entries in sync.
-  const { siteUrl, repoUrl, showRepoLink } = resolveProjectLinks({
+  const { siteUrl, repoUrl } = resolveProjectLinks({
     repoUrl: project.repoLink,
     siteUrlFromOverride: project.siteUrl,
   });
@@ -148,7 +148,9 @@ const WorkRow = ({ project, index, labels, href }) => {
         <SwapArrow direction="d" />
       </span>
 
-      {showRepoLink ? (
+      {/* The overlay opens the demo whenever there is one that is not the
+          repository: a site-only project (no repo) keeps its demo overlay. */}
+      {siteUrl && siteUrl !== repoUrl ? (
         <a
           className="absolute inset-0 focus-ring"
           href={siteUrl}
