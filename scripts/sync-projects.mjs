@@ -41,6 +41,7 @@ import {
   GITHUB_USERNAME,
   MAX_PINNED_PROJECTS,
   PROJECT_OVERRIDES,
+  SITE_ONLY_PROJECTS,
 } from "../src/data/projects.js";
 import { resolveProjectLinks } from "../src/lib/project-links.js";
 import { commitProjectsSnapshot } from "../src/lib/projects-snapshot.js";
@@ -114,6 +115,7 @@ function normalizeHomepage(value, name, log) {
  *   homepageUrl?: string|null, primaryLanguage?: { name?: string }|null }} node
  */
 export function toProject(node, { log = () => {} } = {}) {
+  // `url: null` is a site-only project (private repository): no repo link.
   const override = PROJECT_OVERRIDES[node.name];
   if (!override) {
     // L10 (prod-polish): a pin without an override key renders generic copy.
@@ -142,6 +144,19 @@ export function toProject(node, { log = () => {} } = {}) {
     isFeatured: Boolean(copy.isFeatured),
   };
 }
+
+/**
+ * The private-repository projects, as cards: built from their overrides alone,
+ * with no network call and no repository link. They lead the list.
+ */
+export function siteOnlyProjects({ log = () => {} } = {}) {
+  return SITE_ONLY_PROJECTS.map((name) =>
+    toProject({ name, url: null, description: null, homepageUrl: null }, { log }),
+  );
+}
+
+/** Slots the profile pins can still fill after the site-only projects. */
+export const PIN_SLOTS = Math.max(0, MAX_PINNED_PROJECTS - SITE_ONLY_PROJECTS.length);
 
 /** One GraphQL round trip; any non-2xx, error payload or timeout is fatal. */
 async function fetchPinnedItems(token) {
@@ -287,7 +302,8 @@ async function fetchPublicPinnedItems({ log = () => {} } = {}) {
   );
 
   const nodes = [];
-  for (const name of names.slice(0, MAX_PINNED_PROJECTS)) {
+  const siteOnly = new Set(SITE_ONLY_PROJECTS);
+  for (const name of names.filter((pin) => !siteOnly.has(pin)).slice(0, PIN_SLOTS)) {
     nodes.push(await fetchPublicNode(name));
     log(`[sync-projects] public mode: read ${GITHUB_USERNAME}/${name}`);
   }
@@ -336,13 +352,20 @@ export async function syncProjects({
     };
   }
 
-  const projects = nodes.slice(0, MAX_PINNED_PROJECTS).map((node) => toProject(node, { log }));
+  // Site-only projects first, in their declared order, then the pins in the
+  // profile's order, capped together at MAX_PINNED_PROJECTS.
+  const siteOnly = new Set(SITE_ONLY_PROJECTS);
+  const pinned = nodes
+    .filter((node) => !siteOnly.has(node.name))
+    .slice(0, PIN_SLOTS)
+    .map((node) => toProject(node, { log }));
+  const projects = [...siteOnlyProjects({ log }), ...pinned];
 
   // L10 again, from the other side: an override whose repo was renamed never
   // matches a pin, so the card it was written for falls back to generic copy.
   const pinnedNames = new Set(nodes.map((node) => node.name));
   for (const key of Object.keys(PROJECT_OVERRIDES)) {
-    if (!pinnedNames.has(key)) {
+    if (!pinnedNames.has(key) && !siteOnly.has(key)) {
       log(`[sync-projects] PROJECT_OVERRIDES.${key} matches no current pin`);
     }
   }

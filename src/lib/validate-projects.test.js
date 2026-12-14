@@ -48,8 +48,11 @@ function seededTarget() {
   return file;
 }
 
+/** Base case: the first pinned repository (site-only projects have no repoLink). */
+const pinnedBase = snapshot.projects.find((project) => project.repoLink);
+
 function item(overrides = {}) {
-  return { ...snapshot.projects[0], ...overrides };
+  return { ...pinnedBase, ...overrides };
 }
 
 function tempFiles() {
@@ -311,3 +314,23 @@ test("the render-path module contains no network call", () => {
     }
   }
 });
+
+// Site-only projects (private repositories): a live site stands in for the repo.
+test("a site-only project with no repoLink is accepted", () => {
+  const result = validate([item({ name: "Triada3D", repoLink: null, siteUrl: "https://somostriada.com/" })]);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  assert.equal(result.items[0].repoLink, null);
+  assert.equal(result.items[0].siteUrl, "https://somostriada.com/");
+});
+
+expectRejected(
+  "a project with neither repoLink nor siteUrl is rejected",
+  [item({ repoLink: null, siteUrl: null })],
+  "url-missing",
+);
+
+expectRejected(
+  "a site-only project still needs an allowlisted site",
+  [item({ repoLink: null, siteUrl: "https://evil.example/" })],
+  "url-host",
+);

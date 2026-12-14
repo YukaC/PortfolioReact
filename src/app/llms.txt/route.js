@@ -63,7 +63,7 @@ export function GET() {
     "",
     ...projects.map(
       (project) =>
-        `- [${project.title}](${projectUrl("en", project)}) (also ${projectUrl("es", project)} and ${projectUrl("pt", project)}): ${project.description} Stack: ${(project.tags ?? []).join(", ")}. Source: ${project.repoLink}`,
+        `- [${project.title}](${projectUrl("en", project)}) (also ${projectUrl("es", project)} and ${projectUrl("pt", project)}): ${project.description} Stack: ${(project.tags ?? []).join(", ")}.${project.repoLink ? ` Source: ${project.repoLink}` : project.siteUrl ? ` Site: ${project.siteUrl}` : ""}`,
     ),
     "",
     "## Facts",

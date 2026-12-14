@@ -14,7 +14,8 @@
  *      and every tag is collapsed and refused if it carries a control
  *      character or markup (a tag reaches the line-oriented `/llms.txt` and the
  *      JSON-LD);
- *   3. at most `MAX_PINNED_PROJECTS` items, no duplicate `repoLink`;
+ *   3. at most `MAX_PINNED_PROJECTS` items, no duplicate `repoLink`; an item
+ *      with no `repoLink` (a site-only project) must carry a `siteUrl`;
  *   4. the write is atomic (temp file + rename) with the snapshot `sha256` in
  *      the run log — that half lives in `./projects-snapshot.js`;
  *   5. one failing item means nothing is written: the previous snapshot keeps
@@ -349,10 +350,13 @@ function canonicalItem(item, index, errors) {
   }
 
   const description = checkDescription(item.description, { index, errors });
+  // A site-only project (private repository, `SITE_ONLY_PROJECTS`) has no
+  // repository to link, so `repoLink` is required only when there is no site.
+  const hasSite = typeof item.siteUrl === "string" && item.siteUrl.trim() !== "";
   const repoLink = checkUrl(item.repoLink, {
     index,
     field: "repoLink",
-    required: true,
+    required: !hasSite,
     errors,
   });
   const siteUrl = checkUrl(item.siteUrl, {
@@ -491,7 +495,7 @@ export function formatErrors(errors) {
  */
 export const SNAPSHOT_PROVENANCE = [
   "Generated file — do not edit by hand.",
-  "Every entry is a pinned repository from the profile, with copy and screenshots from PROJECT_OVERRIDES in src/data/projects.js; the file was first seeded from that same set.",
+  "Every entry is either a site-only project from SITE_ONLY_PROJECTS or a pinned repository from the profile, with copy and screenshots from PROJECT_OVERRIDES in src/data/projects.js; the file was first seeded from that same set.",
   "The projects-sync CI job runs scripts/sync-projects.mjs every 6 h, and the documented manual refresh is `node scripts/sync-projects.mjs --public` (README); every network refresh, scheduled or local, must pass validate() before it can touch this file.",
 ].join(" ");
 

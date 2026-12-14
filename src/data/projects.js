@@ -9,6 +9,15 @@ export const GITHUB_USERNAME = "YukaC";
 export const MAX_PINNED_PROJECTS = 6;
 
 /**
+ * Projects whose repository is private, so they can never be a public pin.
+ * They lead the work list in this order, ahead of the profile pins, and link
+ * only to their live site: the card carries no repository at all. Each name is
+ * a `PROJECT_OVERRIDES` key with a `siteUrl`; the pins fill the remaining
+ * `MAX_PINNED_PROJECTS - SITE_ONLY_PROJECTS.length` slots.
+ */
+export const SITE_ONLY_PROJECTS = ["InmensiaViajes", "Triada3D"];
+
+/**
  * @typedef {object} ProjectOverride
  * @property {string} [title]
  * @property {string} [description]
@@ -36,6 +45,68 @@ export const MAX_PINNED_PROJECTS = 6;
  * @type {Record<string, ProjectOverride>}
  */
 export const PROJECT_OVERRIDES = {
+  InmensiaViajes: {
+    title: "Inmensia Viajes",
+    description:
+      "Group-travel site: departures catalog, an admin panel to manage them, and an online deposit through Mercado Pago.",
+    problem: "A group-travel agency needed to show its departures and take the deposit online.",
+    outcome:
+      "Next.js 16 and Tailwind on Supabase, with an admin panel and Mercado Pago checkout.",
+    imgSrc: "/inmensia.webp",
+    alt: "Inmensia Viajes home page screenshot",
+    siteUrl: "https://inmensiaviajes.vercel.app/",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
+    isFeatured: true,
+    i18n: {
+      es: {
+        description:
+          "Sitio de salidas grupales de viaje: catálogo de salidas, panel de administración y seña online con Mercado Pago.",
+        problem:
+          "Una agencia de salidas grupales necesitaba mostrar sus salidas y cobrar la seña online.",
+        outcome:
+          "Next.js 16 y Tailwind sobre Supabase, con panel de administración y cobro con Mercado Pago.",
+      },
+      pt: {
+        description:
+          "Site de viagens em grupo: catálogo de saídas, painel de administração e sinal online pelo Mercado Pago.",
+        problem:
+          "Uma agência de viagens em grupo precisava mostrar suas saídas e cobrar o sinal online.",
+        outcome:
+          "Next.js 16 e Tailwind no Supabase, com painel de administração e pagamento pelo Mercado Pago.",
+      },
+    },
+  },
+  Triada3D: {
+    title: "Tríada 3D",
+    description:
+      "My first commission in production: the online store of a 3D printing business, running entirely on Cloudflare.",
+    problem: "A 3D printing business on WordPress needed a store it could run at no hosting cost.",
+    outcome:
+      "React 19 SSR on a Cloudflare Worker with D1, Mercado Pago checkout and its own admin panel.",
+    imgSrc: "/triada3d.webp",
+    alt: "Tríada 3D store home page screenshot",
+    siteUrl: "https://somostriada.com/",
+    tags: ["React", "TypeScript", "Cloudflare Workers", "Mercado Pago"],
+    isFeatured: true,
+    i18n: {
+      es: {
+        description:
+          "Mi primer encargo en producción: la tienda online de un emprendimiento de impresión 3D, corriendo entera en Cloudflare.",
+        problem:
+          "Un emprendimiento de impresión 3D en WordPress necesitaba una tienda propia sin costo de hosting.",
+        outcome:
+          "React 19 con SSR en un Worker de Cloudflare con D1, cobro con Mercado Pago y panel de administración propio.",
+      },
+      pt: {
+        description:
+          "Minha primeira encomenda em produção: a loja online de um negócio de impressão 3D, rodando inteira na Cloudflare.",
+        problem:
+          "Um negócio de impressão 3D no WordPress precisava de uma loja própria sem custo de hospedagem.",
+        outcome:
+          "React 19 com SSR em um Worker da Cloudflare com D1, pagamento pelo Mercado Pago e painel de administração próprio.",
+      },
+    },
+  },
   PortfolioReact: {
     title: "Professional Portfolio",
     description:
